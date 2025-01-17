@@ -1,0 +1,9 @@
+    SELECT
+        evt_block_time, evt_tx_hash, blockId, tier
+    FROM taikoxyz_ethereum.TaikoL1_evt_TransitionProvedV2
+    WHERE
+        contract_address = 0x06a9ab27c7e2255df1815e6cc0168d7755feb19a
+        AND (tier = 900 OR tier = 1000)
+    AND evt_block_time >= CURRENT_TIMESTAMP - INTERVAL '7' day
+    ORDER BY evt_block_time DESC
+    LIMIT 100;
